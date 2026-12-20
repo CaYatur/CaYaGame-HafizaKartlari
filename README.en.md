@@ -1,3 +1,5 @@
+Player guide: [ABOUT.en.md](ABOUT.en.md) · [ABOUT.tr.md](ABOUT.tr.md)
+
 Flip the cards, find their twins. It starts simple, then really tests your memory.
 
 - **Campaign:** 6 chapters, 36 levels, 108 stars. Grids grow, the clock runs, cards shuffle, the table turns, and in the end you hunt for triples instead of pairs.
