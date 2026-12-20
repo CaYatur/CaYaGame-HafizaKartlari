@@ -1,0 +1,14 @@
+{
+  "name": "cayagame-hafiza-kartlari",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hafıza Kartları (Memory Cards): game.cayadev.com için hafıza oyunu",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:smoke": "node test/smoke/smoke.js",
+    "serve": "python3 -m http.server 8080",
+    "images": "python3 tools/make_images.py"
+  }
+}

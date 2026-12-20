@@ -1,0 +1,372 @@
+{
+  "title": "Hafıza Kartları",
+  "tagline": "Kartları çevir, eşlerini bul, hafızanı zorla.",
+  "you": "Sen",
+  "guest": "Misafir",
+  "loading": "Yükleniyor…",
+  "back": "Geri",
+  "close": "Kapat",
+  "start": "Başla",
+  "play": "Oyna",
+  "retry": "Yeniden dene",
+  "next": "Sonraki seviye",
+  "menu": "Menü",
+  "resume": "Devam et",
+  "on": "Açık",
+  "off": "Kapalı",
+  "signIn": "cayadev.com ile giriş yap",
+  "signInHint": "Giriş yaparsan yıldızların, skorların ve başarımların her cihazda seninle gelir.",
+  "home": {
+    "campaign": "Kampanya",
+    "campaignSub": "{n} / {max} yıldız",
+    "daily": "Günlük bulmaca",
+    "dailySub": "Bugünün tahtası herkes için aynı",
+    "dailyDone": "Bugün çözüldü: {score} puan",
+    "streak": "{n, plural, one {# günlük seri} other {# günlük seri}}",
+    "free": "Serbest oyun",
+    "freeSub": "Boyutu, temayı ve kuralları sen seç",
+    "multi": "Birlikte oyna",
+    "multiSub": "Aynı cihazda ya da çevrimiçi, 2-4 kişi",
+    "achievements": "Başarımlar",
+    "leaderboards": "Skor tabloları",
+    "howto": "Nasıl oynanır?",
+    "settings": "Ayarlar"
+  },
+  "chapter": {
+    "c1": {
+      "name": "İlk Adımlar",
+      "desc": "Izgara her seviyede büyür. Kartların yerini aklında tut."
+    },
+    "c2": {
+      "name": "Saatle Yarış",
+      "desc": "Süre akıyor. Kum saati kartı süre ekler, kar tanesi saati dondurur."
+    },
+    "c3": {
+      "name": "Karışık Masa",
+      "desc": "Hata yapınca kartlar karışır, sıralar kayar, masa döner."
+    },
+    "c4": {
+      "name": "Özel Kartlar",
+      "desc": "Göz hepsini gösterir, joker her karta uyar. Bombadan ve kilitlerden sakın."
+    },
+    "c5": {
+      "name": "Üçlüler",
+      "desc": "Artık çift değil üçlü arıyorsun: aynı karttan üç tane."
+    },
+    "c6": {
+      "name": "Usta",
+      "desc": "Bütün mekanikler bir arada. Gerçek hafıza sınavı."
+    },
+    "locked": "Önceki bölümü bitirince açılır",
+    "stars": "{n} / {max}",
+    "level": "Seviye {label}"
+  },
+  "theme": {
+    "space": "Uzay",
+    "nature": "Doğa",
+    "sea": "Deniz",
+    "fruit": "Bostan",
+    "shapes": "Şekiller",
+    "lockedBy": "{chapter} bölümünü bitirince açılır"
+  },
+  "back_": {
+    "cayadev": "CaYaDev",
+    "stars": "Yıldızlı gece",
+    "waves": "Dalgalar",
+    "circuit": "Devre",
+    "gold": "Altın",
+    "needStars": "{n} yıldızla açılır"
+  },
+  "hud": {
+    "moves": "Hamle",
+    "par": "Hedef {n}",
+    "time": "Süre",
+    "score": "Puan",
+    "combo": "Kombo ×{n}",
+    "pause": "Duraklat",
+    "turn": "Sıra: {name}",
+    "yourTurn": "Sıra sende",
+    "frozen": "Süre donduruldu",
+    "pairs": "{done} / {total}",
+    "sets": "Eşler"
+  },
+  "event": {
+    "peek": "Göz: bütün kartlar bir an görünüyor",
+    "freeze": "Kar tanesi: süre 8 saniye durdu",
+    "time": "Kum saati: +{n} saniye",
+    "unlock": "Anahtar: bütün kilitler açıldı",
+    "joker": "Joker eşini buldu",
+    "bomb": "Bomba! Kartlar karıştı",
+    "shuffle": "Kartlar karıştı",
+    "shift": "Bir sıra kaydı",
+    "rotate": "Masa döndü",
+    "locked": "Bu kart kilitli: önce anahtarları eşleştir",
+    "memorize": "Ezberle!"
+  },
+  "result": {
+    "won": "Tebrikler!",
+    "lost": "Süre doldu",
+    "score": "Puan",
+    "moves": "Hamle",
+    "time": "Süre",
+    "combo": "En uzun kombo",
+    "timeBonus": "Süre ödülü",
+    "perfect": "Kusursuz oyun ödülü",
+    "best": "En iyi: {score}",
+    "newBest": "Yeni rekor!",
+    "dailyNote": "Günlük bulmaca günde bir kez sayılır. Yarın yeni tahta gelir.",
+    "practice": "Bugünkü puanın zaten kaydedildi; bu oyun yalnız alıştırma."
+  },
+  "free": {
+    "title": "Serbest oyun",
+    "size": "Izgara",
+    "set": "Eşleşme",
+    "pairs": "Çiftler",
+    "triples": "Üçlüler",
+    "theme": "Tema",
+    "rules": "Kurallar",
+    "timer": "Süreli",
+    "shuffle": "Hatada karıştır",
+    "shift": "Sıra kayması",
+    "rotate": "Masa döner",
+    "specials": "Özel kartlar",
+    "classicNote": "6×6, çiftler ve bütün kurallar kapalıyken süren \"Klasik 6×6\" tablosuna yazılır."
+  },
+  "multi": {
+    "title": "Birlikte oyna",
+    "local": "Aynı cihazda",
+    "localSub": "Sırayla oynayın: eşleşen devam eder, kaçıran sırayı verir.",
+    "online": "Çevrimiçi",
+    "onlineSub": "Oda kur ya da koda katıl, davet bağlantısını gönder.",
+    "players": "Oyuncu sayısı",
+    "playerN": "Oyuncu {n}",
+    "room": "Oda {code}",
+    "waiting": "Oyuncular bekleniyor…",
+    "waitHost": "Oyunu kuran ayarları seçiyor…",
+    "host": "Kurucu",
+    "needTwo": "Başlamak için en az 2 oyuncu gerekli.",
+    "leave": "Odadan çık",
+    "invite": "Davet et",
+    "winner": "{name} kazandı!",
+    "tie": "Berabere!",
+    "ranking": "Sıralama",
+    "sets": "{n, plural, one {# eş} other {# eş}}",
+    "hostLeft": "Oyunu kuran ayrıldı. Yeni oyun için odada kalabilirsin.",
+    "offline": "Çevrimiçi odalar burada kullanılamıyor.",
+    "left": "ayrıldı",
+    "again": "Yeni oyun"
+  },
+  "achievements": {
+    "title": "Başarımlar",
+    "unlocked": "{n} / {max} açıldı",
+    "hidden": "Gizli başarım"
+  },
+  "boards": {
+    "title": "Skor tabloları",
+    "yildiz": "Toplam yıldız",
+    "gunluk": "Günlük bulmaca",
+    "klasik-6x6": "Klasik 6×6",
+    "seri": "Günlük seri",
+    "empty": "Henüz skor yok.",
+    "local": "Tablolar game.cayadev.com'da görünür. Burada yalnız kendi en iyin var.",
+    "you": "Sen: {score}"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "language": "Dil",
+    "sound": "Ses efektleri",
+    "motion": "Hareketler",
+    "motionAuto": "Sistemle aynı",
+    "motionFull": "Tam",
+    "motionReduced": "Azaltılmış",
+    "back": "Kart arkası",
+    "name": "Oyuncu adı",
+    "namePh": "Adını yaz",
+    "save": "Kaydet",
+    "nameLocked": "Adın cayadev.com hesabından geliyor.",
+    "reset": "İlerlemeyi sıfırla",
+    "resetConfirm": "Bütün yıldızlar ve istatistikler silinsin mi? Bu geri alınamaz.",
+    "saved": "Kaydedildi"
+  },
+  "howto": {
+    "title": "Nasıl oynanır?",
+    "basics": "Bir kartı çevir, sonra eşini bul. Aynı iki kart (üçlü seviyelerde üç kart) eşleşirse açık kalır. Eşleşmezse geri kapanır. Bütün kartları eşleştirince seviye biter.",
+    "stars": "Hedef hamle sayısında ya da altında bitirirsen üç yıldız alırsın. Art arda eşleşmeler kombo puanı verir.",
+    "specials": "Özel kartlar",
+    "eye": "Göz: eşleşince bütün kartlar bir an görünür.",
+    "joker": "Joker: tek kart. Çevirdiğin kartın bütün eşlerini bulur.",
+    "bomb": "Bomba: tek kart. Çevirirsen kapalı kartlar karışır, puan ve süre kaybedersin.",
+    "freeze": "Kar tanesi: eşleşince süre 8 saniye durur.",
+    "time": "Kum saati: eşleşince 10 saniye eklenir.",
+    "key": "Anahtar: eşleşince kilitli kartlar açılır.",
+    "mechanics": "Mekanikler",
+    "shuffle": "Karışım: birkaç hatadan sonra kapalı kartların yeri değişir.",
+    "shift": "Kayma: her hatada bir sıra bir adım kayar.",
+    "rotate": "Dönme: birkaç eşleşmede bir masa 90 derece döner.",
+    "keys": "Klavye: ok tuşlarıyla kartlar arasında gez, Enter ya da boşlukla çevir, Esc ile duraklat."
+  },
+  "a11y": {
+    "card": "Kart {n}",
+    "down": "kapalı",
+    "locked": "kilitli",
+    "matched": "eşleşti",
+    "gone": "patladı",
+    "board": "Oyun tahtası, {rows} satır, {cols} sütun",
+    "sound": "Sesi aç ya da kapat",
+    "settings": "Ayarlar"
+  },
+  "sym": {
+    "rocket": "Roket",
+    "planet": "Halkalı gezegen",
+    "moon": "Hilal",
+    "star": "Yıldız",
+    "comet": "Kuyruklu yıldız",
+    "ufo": "Uçan daire",
+    "astronaut": "Astronot",
+    "satellite": "Uydu",
+    "sun": "Güneş",
+    "alien": "Uzaylı",
+    "telescope": "Teleskop",
+    "earth": "Dünya",
+    "blackhole": "Kara delik",
+    "galaxy": "Galaksi",
+    "meteor": "Göktaşı",
+    "constellation": "Takımyıldız",
+    "mars": "Kızıl gezegen",
+    "radar": "Radyo anteni",
+    "leaf": "Yaprak",
+    "flower": "Çiçek",
+    "pine": "Çam",
+    "mushroom": "Mantar",
+    "cloud": "Yağmur bulutu",
+    "drop": "Damla",
+    "butterfly": "Kelebek",
+    "ladybug": "Uğur böceği",
+    "snail": "Salyangoz",
+    "cactus": "Kaktüs",
+    "tulip": "Lale",
+    "mountain": "Dağ",
+    "rainbow": "Gökkuşağı",
+    "acorn": "Palamut",
+    "feather": "Tüy",
+    "clover": "Dört yapraklı yonca",
+    "bee": "Arı",
+    "bird": "Kuş",
+    "fish": "Balık",
+    "octopus": "Ahtapot",
+    "crab": "Yengeç",
+    "starfish": "Deniz yıldızı",
+    "shell": "Deniz kabuğu",
+    "anchor": "Çapa",
+    "wave": "Dalga",
+    "whale": "Balina",
+    "jellyfish": "Denizanası",
+    "seahorse": "Denizatı",
+    "coral": "Mercan",
+    "turtle": "Kaplumbağa",
+    "lighthouse": "Deniz feneri",
+    "sailboat": "Yelkenli",
+    "lifering": "Can simidi",
+    "pearl": "İnci",
+    "shark": "Köpekbalığı",
+    "wheel": "Dümen",
+    "apple": "Elma",
+    "cherry": "Kiraz",
+    "lemon": "Limon",
+    "grapes": "Üzüm",
+    "pear": "Armut",
+    "watermelon": "Karpuz",
+    "strawberry": "Çilek",
+    "banana": "Muz",
+    "orange": "Portakal",
+    "pineapple": "Ananas",
+    "peach": "Şeftali",
+    "avocado": "Avokado",
+    "pomegranate": "Nar",
+    "kiwi": "Kivi",
+    "berries": "Yaban mersini",
+    "fig": "İncir",
+    "coconut": "Hindistan cevizi",
+    "carrot": "Havuç",
+    "circle": "Daire",
+    "square": "Kare",
+    "triangle": "Üçgen",
+    "diamond": "Baklava",
+    "hexagon": "Altıgen",
+    "red": "kırmızı dolu",
+    "blue": "mavi boş",
+    "green": "yeşil halkalı",
+    "@eye": "Göz",
+    "@joker": "Joker",
+    "@bomb": "Bomba",
+    "@freeze": "Kar tanesi",
+    "@time": "Kum saati",
+    "@key": "Anahtar"
+  },
+  "ach": {
+    "ilk-eslesme": {
+      "name": "İlk eş",
+      "desc": "İlk eşleşmeni yap."
+    },
+    "kombo-5": {
+      "name": "Seri hafıza",
+      "desc": "Art arda 5 eşleşme yap."
+    },
+    "kusursuz": {
+      "name": "Kusursuz",
+      "desc": "En az 8 setlik bir tahtayı hiç hata yapmadan bitir."
+    },
+    "ilk-bolum": {
+      "name": "Yola çıktın",
+      "desc": "İlk Adımlar bölümünü bitir."
+    },
+    "uc-yildiz": {
+      "name": "Yıldız avcısı",
+      "desc": "Bir bölümün bütün seviyelerinde üç yıldız al."
+    },
+    "uclu": {
+      "name": "Üçlü uzmanı",
+      "desc": "Üçlüler bölümünü bitir."
+    },
+    "kampanya": {
+      "name": "Kampanya bitti",
+      "desc": "Usta bölümünün son seviyesini bitir."
+    },
+    "usta": {
+      "name": "Hafıza ustası",
+      "desc": "108 yıldızın hepsini topla."
+    },
+    "gunluk-ilk": {
+      "name": "Günaydın",
+      "desc": "İlk günlük bulmacanı çöz."
+    },
+    "gunluk-7": {
+      "name": "Bir hafta",
+      "desc": "Yedi gün art arda günlük bulmacayı çöz."
+    },
+    "hizli": {
+      "name": "Şimşek",
+      "desc": "Klasik 6×6'yı 90 saniyenin altında bitir."
+    },
+    "ozel-kartlar": {
+      "name": "Koleksiyoncu",
+      "desc": "Göz, joker, kar tanesi, kum saati ve anahtarın hepsini kullan."
+    },
+    "bomba": {
+      "name": "Bum!",
+      "desc": "Bir bombayı patlat."
+    },
+    "cevrimici-zafer": {
+      "name": "Çevrimiçi zafer",
+      "desc": "Çevrimiçi oyunda en çok eşi topla."
+    },
+    "kalabalik": {
+      "name": "Kalabalık masa",
+      "desc": "Dört kişiyle bir oyun bitir."
+    },
+    "bes-yuz": {
+      "name": "Beş yüz",
+      "desc": "Toplam 500 eşleşme yap."
+    }
+  }
+}

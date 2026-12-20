@@ -1,0 +1,372 @@
+{
+  "title": "Memory Cards",
+  "tagline": "Flip the cards, find their twins, stretch your memory.",
+  "you": "You",
+  "guest": "Guest",
+  "loading": "Loading…",
+  "back": "Back",
+  "close": "Close",
+  "start": "Start",
+  "play": "Play",
+  "retry": "Try again",
+  "next": "Next level",
+  "menu": "Menu",
+  "resume": "Resume",
+  "on": "On",
+  "off": "Off",
+  "signIn": "Sign in with cayadev.com",
+  "signInHint": "Sign in and your stars, scores and achievements follow you to every device.",
+  "home": {
+    "campaign": "Campaign",
+    "campaignSub": "{n} / {max} stars",
+    "daily": "Daily puzzle",
+    "dailySub": "Today's board is the same for everyone",
+    "dailyDone": "Solved today: {score} points",
+    "streak": "{n, plural, one {# day streak} other {# day streak}}",
+    "free": "Free play",
+    "freeSub": "Pick the size, theme and rules",
+    "multi": "Play together",
+    "multiSub": "Same device or online, 2-4 players",
+    "achievements": "Achievements",
+    "leaderboards": "Leaderboards",
+    "howto": "How to play",
+    "settings": "Settings"
+  },
+  "chapter": {
+    "c1": {
+      "name": "First Steps",
+      "desc": "The grid grows every level. Keep the card positions in mind."
+    },
+    "c2": {
+      "name": "Against the Clock",
+      "desc": "Time is running. The hourglass adds time, the snowflake freezes the clock."
+    },
+    "c3": {
+      "name": "Shuffled Table",
+      "desc": "Mistakes shuffle the cards, rows slide and the table turns."
+    },
+    "c4": {
+      "name": "Special Cards",
+      "desc": "The eye shows everything, the joker fits any card. Watch out for bombs and locks."
+    },
+    "c5": {
+      "name": "Triples",
+      "desc": "Now you look for three of a kind instead of pairs."
+    },
+    "c6": {
+      "name": "Master",
+      "desc": "Every mechanic at once. A real memory test."
+    },
+    "locked": "Unlocks when you finish the previous chapter",
+    "stars": "{n} / {max}",
+    "level": "Level {label}"
+  },
+  "theme": {
+    "space": "Space",
+    "nature": "Nature",
+    "sea": "Sea",
+    "fruit": "Orchard",
+    "shapes": "Shapes",
+    "lockedBy": "Unlocks when you finish {chapter}"
+  },
+  "back_": {
+    "cayadev": "CaYaDev",
+    "stars": "Starry night",
+    "waves": "Waves",
+    "circuit": "Circuit",
+    "gold": "Gold",
+    "needStars": "Unlocks at {n} stars"
+  },
+  "hud": {
+    "moves": "Moves",
+    "par": "Target {n}",
+    "time": "Time",
+    "score": "Score",
+    "combo": "Combo ×{n}",
+    "pause": "Pause",
+    "turn": "Turn: {name}",
+    "yourTurn": "Your turn",
+    "frozen": "Clock frozen",
+    "pairs": "{done} / {total}",
+    "sets": "Matches"
+  },
+  "event": {
+    "peek": "Eye: every card shows for a moment",
+    "freeze": "Snowflake: the clock stops for 8 seconds",
+    "time": "Hourglass: +{n} seconds",
+    "unlock": "Key: every lock is open",
+    "joker": "The joker found its match",
+    "bomb": "Bomb! The cards got shuffled",
+    "shuffle": "The cards got shuffled",
+    "shift": "A row slid over",
+    "rotate": "The table turned",
+    "locked": "This card is locked: match the keys first",
+    "memorize": "Memorize!"
+  },
+  "result": {
+    "won": "Well done!",
+    "lost": "Time's up",
+    "score": "Score",
+    "moves": "Moves",
+    "time": "Time",
+    "combo": "Longest combo",
+    "timeBonus": "Time bonus",
+    "perfect": "Perfect game bonus",
+    "best": "Best: {score}",
+    "newBest": "New record!",
+    "dailyNote": "The daily puzzle counts once a day. A new board comes tomorrow.",
+    "practice": "Today's score is already saved; this game is practice only."
+  },
+  "free": {
+    "title": "Free play",
+    "size": "Grid",
+    "set": "Match",
+    "pairs": "Pairs",
+    "triples": "Triples",
+    "theme": "Theme",
+    "rules": "Rules",
+    "timer": "Timed",
+    "shuffle": "Shuffle on mistakes",
+    "shift": "Sliding rows",
+    "rotate": "Turning table",
+    "specials": "Special cards",
+    "classicNote": "With 6×6, pairs and every rule off, your time goes on the \"Classic 6×6\" board."
+  },
+  "multi": {
+    "title": "Play together",
+    "local": "Same device",
+    "localSub": "Take turns: a match keeps your turn, a miss passes it on.",
+    "online": "Online",
+    "onlineSub": "Create a room or join with a code, then send the invite link.",
+    "players": "Players",
+    "playerN": "Player {n}",
+    "room": "Room {code}",
+    "waiting": "Waiting for players…",
+    "waitHost": "The host is choosing the settings…",
+    "host": "Host",
+    "needTwo": "You need at least 2 players to start.",
+    "leave": "Leave room",
+    "invite": "Invite",
+    "winner": "{name} wins!",
+    "tie": "It's a tie!",
+    "ranking": "Ranking",
+    "sets": "{n, plural, one {# match} other {# matches}}",
+    "hostLeft": "The host left. You can stay in the room for a new game.",
+    "offline": "Online rooms are not available here.",
+    "left": "left",
+    "again": "New game"
+  },
+  "achievements": {
+    "title": "Achievements",
+    "unlocked": "{n} / {max} unlocked",
+    "hidden": "Hidden achievement"
+  },
+  "boards": {
+    "title": "Leaderboards",
+    "yildiz": "Total stars",
+    "gunluk": "Daily puzzle",
+    "klasik-6x6": "Classic 6×6",
+    "seri": "Daily streak",
+    "empty": "No scores yet.",
+    "local": "The boards show on game.cayadev.com. Here you only see your own best.",
+    "you": "You: {score}"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "sound": "Sound effects",
+    "motion": "Motion",
+    "motionAuto": "Same as system",
+    "motionFull": "Full",
+    "motionReduced": "Reduced",
+    "back": "Card back",
+    "name": "Player name",
+    "namePh": "Type your name",
+    "save": "Save",
+    "nameLocked": "Your name comes from your cayadev.com account.",
+    "reset": "Reset progress",
+    "resetConfirm": "Delete every star and statistic? This cannot be undone.",
+    "saved": "Saved"
+  },
+  "howto": {
+    "title": "How to play",
+    "basics": "Flip a card, then find its twin. Two matching cards (three in triple levels) stay face up. If they don't match, they turn back. Match every card to finish the level.",
+    "stars": "Finish at or under the target move count for three stars. Matches in a row give combo points.",
+    "specials": "Special cards",
+    "eye": "Eye: when matched, every card shows for a moment.",
+    "joker": "Joker: a single card. It finds every twin of the card you flip with it.",
+    "bomb": "Bomb: a single card. Flip it and the face-down cards shuffle, and you lose points and time.",
+    "freeze": "Snowflake: when matched, the clock stops for 8 seconds.",
+    "time": "Hourglass: when matched, adds 10 seconds.",
+    "key": "Key: when matched, the locked cards open.",
+    "mechanics": "Mechanics",
+    "shuffle": "Shuffle: after a few mistakes the face-down cards swap places.",
+    "shift": "Slide: every mistake slides one row by one step.",
+    "rotate": "Turn: every few matches the table turns 90 degrees.",
+    "keys": "Keyboard: move between cards with the arrow keys, flip with Enter or Space, pause with Esc."
+  },
+  "a11y": {
+    "card": "Card {n}",
+    "down": "face down",
+    "locked": "locked",
+    "matched": "matched",
+    "gone": "exploded",
+    "board": "Game board, {rows} rows, {cols} columns",
+    "sound": "Turn sound on or off",
+    "settings": "Settings"
+  },
+  "sym": {
+    "rocket": "Rocket",
+    "planet": "Ringed planet",
+    "moon": "Crescent moon",
+    "star": "Star",
+    "comet": "Comet",
+    "ufo": "Flying saucer",
+    "astronaut": "Astronaut",
+    "satellite": "Satellite",
+    "sun": "Sun",
+    "alien": "Alien",
+    "telescope": "Telescope",
+    "earth": "Earth",
+    "blackhole": "Black hole",
+    "galaxy": "Galaxy",
+    "meteor": "Meteor",
+    "constellation": "Constellation",
+    "mars": "Red planet",
+    "radar": "Radio dish",
+    "leaf": "Leaf",
+    "flower": "Flower",
+    "pine": "Pine tree",
+    "mushroom": "Mushroom",
+    "cloud": "Rain cloud",
+    "drop": "Water drop",
+    "butterfly": "Butterfly",
+    "ladybug": "Ladybug",
+    "snail": "Snail",
+    "cactus": "Cactus",
+    "tulip": "Tulip",
+    "mountain": "Mountain",
+    "rainbow": "Rainbow",
+    "acorn": "Acorn",
+    "feather": "Feather",
+    "clover": "Four-leaf clover",
+    "bee": "Bee",
+    "bird": "Bird",
+    "fish": "Fish",
+    "octopus": "Octopus",
+    "crab": "Crab",
+    "starfish": "Starfish",
+    "shell": "Seashell",
+    "anchor": "Anchor",
+    "wave": "Wave",
+    "whale": "Whale",
+    "jellyfish": "Jellyfish",
+    "seahorse": "Seahorse",
+    "coral": "Coral",
+    "turtle": "Turtle",
+    "lighthouse": "Lighthouse",
+    "sailboat": "Sailboat",
+    "lifering": "Life ring",
+    "pearl": "Pearl",
+    "shark": "Shark",
+    "wheel": "Ship's wheel",
+    "apple": "Apple",
+    "cherry": "Cherries",
+    "lemon": "Lemon",
+    "grapes": "Grapes",
+    "pear": "Pear",
+    "watermelon": "Watermelon",
+    "strawberry": "Strawberry",
+    "banana": "Banana",
+    "orange": "Orange",
+    "pineapple": "Pineapple",
+    "peach": "Peach",
+    "avocado": "Avocado",
+    "pomegranate": "Pomegranate",
+    "kiwi": "Kiwi",
+    "berries": "Blueberries",
+    "fig": "Fig",
+    "coconut": "Coconut",
+    "carrot": "Carrot",
+    "circle": "Circle",
+    "square": "Square",
+    "triangle": "Triangle",
+    "diamond": "Diamond",
+    "hexagon": "Hexagon",
+    "red": "solid red",
+    "blue": "hollow blue",
+    "green": "ringed green",
+    "@eye": "Eye",
+    "@joker": "Joker",
+    "@bomb": "Bomb",
+    "@freeze": "Snowflake",
+    "@time": "Hourglass",
+    "@key": "Key"
+  },
+  "ach": {
+    "ilk-eslesme": {
+      "name": "First pair",
+      "desc": "Make your first match."
+    },
+    "kombo-5": {
+      "name": "Memory streak",
+      "desc": "Make 5 matches in a row."
+    },
+    "kusursuz": {
+      "name": "Flawless",
+      "desc": "Clear a board of 8 or more sets without a single mistake."
+    },
+    "ilk-bolum": {
+      "name": "On your way",
+      "desc": "Finish the First Steps chapter."
+    },
+    "uc-yildiz": {
+      "name": "Star hunter",
+      "desc": "Get three stars on every level of a chapter."
+    },
+    "uclu": {
+      "name": "Triple expert",
+      "desc": "Finish the Triples chapter."
+    },
+    "kampanya": {
+      "name": "Campaign complete",
+      "desc": "Finish the last level of the Master chapter."
+    },
+    "usta": {
+      "name": "Memory master",
+      "desc": "Collect all 108 stars."
+    },
+    "gunluk-ilk": {
+      "name": "Good morning",
+      "desc": "Solve your first daily puzzle."
+    },
+    "gunluk-7": {
+      "name": "One week",
+      "desc": "Solve the daily puzzle seven days in a row."
+    },
+    "hizli": {
+      "name": "Lightning",
+      "desc": "Clear Classic 6×6 in under 90 seconds."
+    },
+    "ozel-kartlar": {
+      "name": "Collector",
+      "desc": "Use the eye, joker, snowflake, hourglass and key."
+    },
+    "bomba": {
+      "name": "Boom!",
+      "desc": "Set off a bomb."
+    },
+    "cevrimici-zafer": {
+      "name": "Online victory",
+      "desc": "Collect the most matches in an online game."
+    },
+    "kalabalik": {
+      "name": "Full table",
+      "desc": "Finish a game with four players."
+    },
+    "bes-yuz": {
+      "name": "Five hundred",
+      "desc": "Make 500 matches in total."
+    }
+  }
+}
