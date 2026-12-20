@@ -10,6 +10,7 @@
 <!-- CaYaGame SDK: game.cayadev.com üzerinde /sdk/v1/cayagame.js. Başka yerde açılınca sitenin adresinden, o da yoksa
      oyunun içindeki küçük yedekten (js/sdk-lite.js) yüklenir; oyun her durumda tek başına da çalışır. -->
 <script src="/sdk/v1/cayagame.js"></script>
+<script>if (!window.CaYaGame) document.write('<script src="vendor/cayagame.js"><\/script>');</script>
 <script>if (!window.CaYaGame) document.write('<script src="https://game.cayadev.com/sdk/v1/cayagame.js"><\/script>');</script>
 <script>if (!window.CaYaGame) document.write('<script src="js/sdk-lite.js"><\/script>');</script>
 <script src="js/rng.js"></script>

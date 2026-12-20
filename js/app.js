@@ -282,7 +282,7 @@
     var view = online ? opt.snap.v : engine.view();
     var locked = false; var paused = false; var resolveT = 0; var loopT = 0; var last = performance.now(); var ended = false; var lastTick = -1;
     var comboEl = null;
-    var me = G.rooms.me;
+    function currentMe() { return G.rooms.me; }
 
     function toast(svg, text) {
       var d = document.createElement('div'); d.className = 'toast'; d.innerHTML = (svg || '') + '<span>' + esc(text) + '</span>';
@@ -307,11 +307,14 @@
         var ps = players();
         $('#h-players').innerHTML = ps.map(function (p, i) {
           var av = p.avatar ? '<img alt="" src="' + esc(p.avatar) + '">' : '<span class="dot" style="background:' + PCOL[i] + '">' + esc((p.name || '?').charAt(0).toUpperCase()) + '</span>';
-          return '<div class="pl' + (view.turn === i && view.phase === 'play' ? ' on' : '') + (p.gone ? ' gone' : '') + '" style="--pc:' + PCOL[i] + '">' + av + '<span>' + esc(p.name) + (online && p.id === me ? ' (' + esc(t('you')) + ')' : '') + '</span><b>' + num(view.playerScores[i] || 0) + '</b></div>';
+          var isMe = online && p.id === currentMe();
+          var offTag = online && p.offline && !p.gone ? '<span class="pl-tag">' + esc(t('multi.disconnected')) + '</span>' : '';
+          var repBtn = online && !isMe && G.rooms.report ? '<button type="button" class="btn-report" data-report="' + esc(p.id) + '" aria-label="' + esc(t('multi.reportPlayer', { name: p.name || t('guest') })) + '">' + esc(t('multi.report')) + '</button>' : '';
+          return '<div class="pl' + (view.turn === i && view.phase === 'play' ? ' on' : '') + (p.gone ? ' gone' : '') + (p.offline && !p.gone ? ' off' : '') + '" style="--pc:' + PCOL[i] + '">' + av + '<span>' + esc(p.name) + (isMe ? ' (' + esc(t('you')) + ')' : '') + '</span>' + offTag + '<b>' + num(view.playerScores[i] || 0) + '</b>' + repBtn + '</div>';
         }).join('');
       }
     }
-    function myTurn() { if (!online) return true; var ps = game.snap.players; return ps[view.turn] && ps[view.turn].id === me; }
+    function myTurn() { if (!online) return true; var ps = game.snap.players; return ps[view.turn] && ps[view.turn].id === currentMe(); }
 
     /** Olayların sesi, efekti ve bildirimi. Yerel ve çevrimiçi aynı yoldan geçer. */
     function effects(ev, peekList) {
@@ -362,7 +365,7 @@
       if (end) { ended = true; setTimeout(function () { finish(end.result); }, end.t === 'win' ? 700 : 300); }
     }
     function track(ev) {
-      var mine = online ? game.snap.players.map(function (p) { return p.id; }).indexOf(me) : -1;
+      var mine = online ? game.snap.players.map(function (p) { return p.id; }).indexOf(currentMe()) : -1;
       ev.forEach(function (e) {
         if (online && e.player !== mine) return;
         if (e.t === 'match' && e.gain) { data.stats.matches++; unlock('ilk-eslesme'); if (data.stats.matches >= 500) unlock('bes-yuz'); if (e.combo >= 5 && !mp) unlock('kombo-5'); }
@@ -475,7 +478,7 @@
       var rank = ON.ranking(snap);
       var top = rank[0]; var tie = rank.length > 1 && rank[1].sets === top.sets;
       if (snap.players.length >= 4 && !snap.ended) unlock('kalabalik');
-      if (online && !tie && top.id === me && !snap.ended) unlock('cevrimici-zafer');
+      if (online && !tie && top.id === currentMe() && !snap.ended) unlock('cevrimici-zafer');
       saveData();
       var list = rank.map(function (p, k) { return '<div><span>' + (k + 1) + '. ' + esc(p.name) + (p.gone ? ' · ' + esc(t('multi.left')) : '') + '</span><b>' + esc(t('multi.sets', { n: p.sets })) + '</b></div>'; }).join('');
       var canAgain = !online || G.rooms.isHost;
@@ -495,11 +498,14 @@
     game = {
       pause: pause, snap: opt.snap || null,
       relabel: function () { hud(); board.render(view); },
+      unlock: function () { locked = false; hud(); },
       destroy: function () { ended = true; cancelAnimationFrame(loopT); clearTimeout(resolveT); board.destroy(); if (opt.onDestroy) opt.onDestroy(); },
       /** Çevrimiçi: yeni oda durumu geldi. */
       onSnap: function (snap) {
         if (game.snap && snap.seq <= game.snap.seq) return;
-        game.snap = snap; view = snap.v; board.render(view); hud();
+        game.snap = snap; view = snap.v; var hp = $('#h-players');
+    if (hp) hp.onclick = function (e) { var b = e.target && e.target.closest ? e.target.closest('[data-report]') : null; if (b) reportPlayer(b.dataset.report); };
+    board.render(view); hud();
         var pk = snap.peek ? snap.peek : null;
         effects(snap.ev || [], pk);
         track(snap.ev || []);
@@ -522,6 +528,24 @@
 
   // ------------------------------------------------------------------ çevrimiçi oda
   var host = null; var hostT = 0; var lobbyCfg = null;
+  var disconnected = {}; var disconnectTimers = {}; var DISCONNECT_GRACE_MS = 20000;
+  function reportPlayer(pid) {
+    if (!pid || pid === G.rooms.me || !G.rooms.report) return;
+    G.rooms.report(pid).catch(function (err) { if (err && err.code !== 'CANCELLED') toastGlobal('', t('multi.reportFailed')); });
+  }
+  function clearDisconnectTimers() {
+    Object.keys(disconnectTimers).forEach(function (k) { clearTimeout(disconnectTimers[k]); delete disconnectTimers[k]; });
+  }
+  function armDisconnectTimer(pid) {
+    if (!host || !G.rooms.isHost || disconnectTimers[pid]) return;
+    disconnectTimers[pid] = setTimeout(function () {
+      delete disconnectTimers[pid];
+      if (!host || !G.rooms.isHost) return;
+      var cur = G.rooms.players.filter(function (x) { return x.id === pid; })[0];
+      if (cur && cur.connected !== false) return;
+      publish((host.leave(pid) || {}).state);
+    }, DISCONNECT_GRACE_MS);
+  }
   function roomPlayers() { return G.rooms.players.slice().sort(function (a, b) { return (a.joinedAt || 0) - (b.joinedAt || 0); }); }
   function publish(state) { if (!state) return; G.rooms.setState('hk', state).catch(function () {}); if (game && game.onSnap && state.t === 'game') game.onSnap(state); }
   function hostFlip(from, id) {
@@ -542,7 +566,11 @@
     var ps = roomPlayers();
     var list = ps.map(function (p, i) {
       var av = p.avatar ? '<img alt="" src="' + esc(p.avatar) + '">' : '<span class="dot" style="background:' + PCOL[i % 4] + '">' + esc((p.name || '?').charAt(0).toUpperCase()) + '</span>';
-      return '<div class="pl" style="--pc:' + PCOL[i % 4] + '">' + av + '<span>' + esc(p.name || t('guest')) + (p.id === G.rooms.me ? ' (' + esc(t('you')) + ')' : '') + '</span>' + (p.id === G.rooms.hostId ? '<b style="color:var(--gold)">' + esc(t('multi.host')) + '</b>' : '') + '</div>';
+      var isMe = p.id === G.rooms.me;
+      var off = p.connected === false;
+      var offTag = off ? '<span class="pl-tag">' + esc(t('multi.disconnected')) + '</span>' : '';
+      var repBtn = !isMe && G.rooms.report ? '<button type="button" class="btn-report" data-report="' + esc(p.id) + '" aria-label="' + esc(t('multi.reportPlayer', { name: p.name || t('guest') })) + '">' + esc(t('multi.report')) + '</button>' : '';
+      return '<div class="pl' + (off ? ' off' : '') + '" style="--pc:' + PCOL[i % 4] + '">' + av + '<span>' + esc(p.name || t('guest')) + (isMe ? ' (' + esc(t('you')) + ')' : '') + '</span>' + (p.id === G.rooms.hostId ? '<b style="color:var(--gold)">' + esc(t('multi.host')) + '</b>' : '') + offTag + repBtn + '</div>';
     }).join('');
     var sizes = L.SIZES.filter(function (s) { return s.rows * s.cols >= 16; }).map(function (s) { return '<button type="button" data-osize="' + s.id + '" aria-pressed="' + (shown && shown.size === s.id) + '"' + (isHost ? '' : ' disabled') + '>' + s.id.replace('x', '×') + '</button>'; }).join('');
     screenEl.innerHTML = '<div class="head"><button class="icon-btn" type="button" id="o-leave" aria-label="' + esc(t('multi.leave')) + '">' + UI.door + '</button><h2>' + esc(t('multi.online')) + '</h2></div><div class="wrap cards2">' +
@@ -555,6 +583,7 @@
       (isHost ? '<p class="muted small">' + esc(ps.length < 2 ? t('multi.needTwo') : '') + '</p><div class="row"><button class="btn primary" id="o-start"' + (ps.length < 2 || ps.length > 4 ? ' disabled' : '') + '>' + esc(t('start')) + '</button></div>' : '') + '</div></div>';
     $('#o-leave').onclick = function () { host = null; G.rooms.leave().catch(function () {}); show('multi'); };
     $('#o-invite').onclick = function () { G.ui.lobby().catch(function () {}); };
+    screenEl.querySelectorAll('[data-report]').forEach(function (b) { b.onclick = function () { reportPlayer(b.dataset.report); }; });
     if (isHost) {
       var push = function () { saveSettings(); G.rooms.setState('hk', { t: 'lobby', cfg: { size: oc.size, theme: oc.theme, specials: oc.specials } }).catch(function () {}); };
       push();
@@ -581,7 +610,22 @@
       toLobby: function () { host = null; G.rooms.setProps({ started: false }).catch(function () {}); onlineLobby(); },
     });
   }
-  G.on('message', function (m) { if (host && G.rooms.isHost && m.data && m.data.t === 'flip') hostFlip(m.from, m.data.id); });
+  G.on('message', function (m) {
+    if (!host || !G.rooms.isHost || !m.data) return;
+    if (m.data.t === 'flip') hostFlip(m.from, m.data.id);
+    else if (m.data.t === 'sync') publish(host.snapshot([]));
+  });
+  function resyncOnline() {
+    if (!G.rooms.inRoom) return;
+    if (game && game.unlock) game.unlock();
+    var st = G.rooms.state.hk;
+    if (st && st.t === 'game') {
+      if (game && game.onSnap && current.name === 'game') game.onSnap(st);
+      else if (current.name === 'lobby' && st.phase === 'play') joinRunning(st);
+    }
+    if (host && G.rooms.isHost) publish(host.snapshot([]));
+    else if (!G.rooms.isHost && current.name === 'game') G.rooms.send({ t: 'sync' }, { to: 'host' }).catch(function () {});
+  }
   G.on('state', function (s) {
     if (s.key !== 'hk' || !s.value) return;
     var v = s.value;
@@ -592,17 +636,63 @@
     else if (v.t === 'aborted' && current.name === 'game' && game && game.snap) { toastGlobal('', t('multi.hostLeft')); onlineLobby(); }
   });
   G.on('room', function () { if (current.name !== 'game') onlineLobby(); });
-  G.on('player-join', function () { if (current.name === 'lobby') onlineLobby(); });
+  G.on('player-join', function (p) {
+    var wasOff = p && p.id && disconnected[p.id];
+    if (p && p.id) { delete disconnected[p.id]; if (disconnectTimers[p.id]) { clearTimeout(disconnectTimers[p.id]); delete disconnectTimers[p.id]; } }
+    if (wasOff && p.id !== G.rooms.me) toastGlobal('', t('multi.reconnected', { name: p.name || t('guest') }));
+    if (current.name === 'lobby') { onlineLobby(); return; }
+    if (host && G.rooms.isHost && p && p.id) {
+      var res = host.setDisconnected(p.id, false);
+      publish((res && res.state) || host.snapshot([]));
+    }
+  });
+  G.on('player-update', function (p) {
+    if (!p || !p.id) return;
+    if (p.connected === false) {
+      if (!disconnected[p.id]) {
+        disconnected[p.id] = true;
+        if (p.id !== G.rooms.me) toastGlobal('', t('multi.disconnectedToast', { name: p.name || t('guest') }));
+      }
+      if (host && G.rooms.isHost) {
+        publish((host.setDisconnected(p.id, true) || {}).state);
+        armDisconnectTimer(p.id);
+      }
+    } else if (disconnected[p.id]) {
+      delete disconnected[p.id];
+      if (disconnectTimers[p.id]) { clearTimeout(disconnectTimers[p.id]); delete disconnectTimers[p.id]; }
+      if (p.id !== G.rooms.me) toastGlobal('', t('multi.reconnected', { name: p.name || t('guest') }));
+      if (host && G.rooms.isHost) publish((host.setDisconnected(p.id, false) || {}).state || host.snapshot([]));
+    }
+    if (current.name === 'lobby') onlineLobby();
+  });
   G.on('player-leave', function (p) {
+    if (p && p.id) { delete disconnected[p.id]; if (disconnectTimers[p.id]) { clearTimeout(disconnectTimers[p.id]); delete disconnectTimers[p.id]; } }
     if (current.name === 'lobby') { onlineLobby(); return; }
     if (host && G.rooms.isHost) publish((host.leave(p.id) || {}).state);
   });
-  G.on('host', function () {
+  G.on('host', function (hostId) {
+    var hp = G.rooms.players.filter(function (x) { return x.id === hostId; })[0];
+    if (hp && G.rooms.inRoom) toastGlobal('', t('multi.hostChanged', { name: hp.name || t('guest') }));
     if (current.name === 'lobby') { onlineLobby(); return; }
     // Deste eski kurucudaydı: oyun sürdürülemez, odadakiler lobiye döner.
-    if (G.rooms.isHost && !host && current.name === 'game' && game && game.snap) { G.rooms.setState('hk', { t: 'aborted' }).catch(function () {}); toastGlobal('', t('multi.hostLeft')); onlineLobby(); }
+    if (G.rooms.isHost && !host && current.name === 'game' && game && game.snap) {
+      clearDisconnectTimers();
+      G.rooms.setProps({ started: false }).catch(function () {});
+      G.rooms.setState('hk', { t: 'aborted' }).catch(function () {});
+      toastGlobal('', t('multi.hostLeft'));
+      onlineLobby();
+    }
   });
-  G.on('room-closed', function () { host = null; if (current.name === 'lobby' || (current.name === 'game' && game && game.snap)) { leaveGame(); show('multi'); } });
+  G.on('start', function () {
+    if (current.name === 'lobby' && G.rooms.isHost && !host && roomPlayers().length >= 2) hostStart();
+  });
+  G.on('resume', resyncOnline);
+  G.on('visibility', function (d) { if (d && !d.hidden) resyncOnline(); });
+  G.on('net', function (d) { if (!d || d.online !== false) resyncOnline(); });
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) resyncOnline(); });
+  }
+  G.on('room-closed', function () { clearDisconnectTimers(); host = null; if (current.name === 'lobby' || (current.name === 'game' && game && game.snap)) { leaveGame(); show('multi'); } });
   G.on('kicked', function () { host = null; leaveGame(); show('multi'); });
 
   // ------------------------------------------------------------------ pencereler

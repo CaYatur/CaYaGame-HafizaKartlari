@@ -99,7 +99,7 @@
     rooms: {
       inRoom: false, info: null, code: null, me: me.id, isHost: false, hostId: null, players: [], state: {},
       openLobby: no, create: no, join: no, quickJoin: no, leave: function () { return Promise.resolve(true); },
-      send: no, setState: no, setMyState: no, setProps: no, list: function () { return Promise.resolve([]); },
+      send: no, setState: no, setMyState: no, setProps: no, report: no, list: function () { return Promise.resolve([]); },
     },
   };
   g.CaYaGame = api;

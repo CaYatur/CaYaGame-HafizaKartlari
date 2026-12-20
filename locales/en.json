@@ -154,7 +154,14 @@
     "hostLeft": "The host left. You can stay in the room for a new game.",
     "offline": "Online rooms are not available here.",
     "left": "left",
-    "again": "New game"
+    "again": "New game",
+    "report": "Report",
+    "reportPlayer": "Report {name}",
+    "reportFailed": "Couldn't send report.",
+    "disconnected": "Disconnected",
+    "disconnectedToast": "{name} disconnected.",
+    "reconnected": "{name} reconnected.",
+    "hostChanged": "New host: {name}"
   },
   "achievements": {
     "title": "Achievements",

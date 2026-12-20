@@ -154,7 +154,14 @@
     "hostLeft": "Oyunu kuran ayrıldı. Yeni oyun için odada kalabilirsin.",
     "offline": "Çevrimiçi odalar burada kullanılamıyor.",
     "left": "ayrıldı",
-    "again": "Yeni oyun"
+    "again": "Yeni oyun",
+    "report": "Bildir",
+    "reportPlayer": "{name} oyuncusunu bildir",
+    "reportFailed": "Bildirim gönderilemedi.",
+    "disconnected": "Bağlantı koptu",
+    "disconnectedToast": "{name} bağlantısı koptu.",
+    "reconnected": "{name} yeniden bağlandı.",
+    "hostChanged": "Yeni kurucu: {name}"
   },
   "achievements": {
     "title": "Başarımlar",

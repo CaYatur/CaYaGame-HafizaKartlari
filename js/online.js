@@ -24,6 +24,7 @@
     var ids = players.map(function (p) { return p.id; });
     var engine = E.create(Object.assign({}, cfg, { players: ids.length }));
     var gone = {};
+    var offline = {};
     var seq = 0;
     var ended = null;
 
@@ -31,7 +32,7 @@
       seq++;
       return Object.assign({
         t: 'game', seq: seq, phase: ended ? 'ended' : engine.state.phase, ended: ended,
-        players: players.map(function (p) { return { id: p.id, name: p.name, avatar: p.avatar || null, gone: Boolean(gone[p.id]) }; }),
+        players: players.map(function (p) { return { id: p.id, name: p.name, avatar: p.avatar || null, gone: Boolean(gone[p.id]), offline: Boolean(offline[p.id]) }; }),
         theme: cfg.theme, v: engine.view(), ev: sanitize(ev || []),
       }, extra || {});
     }
@@ -60,8 +61,17 @@
       if (!ev.length) return null;
       return { state: snapshot(skipGone(ev)) };
     }
+    /** Oyuncu geçici olarak koptu veya yeniden bağlandı. */
+    function setDisconnected(id, isOff) {
+      if (ids.indexOf(id) < 0 || gone[id]) return null;
+      var next = Boolean(isOff);
+      if (Boolean(offline[id]) === next) return null;
+      if (next) offline[id] = true; else delete offline[id];
+      return { state: snapshot([]) };
+    }
     /** Oyuncu odadan çıktı. Tek oyuncu kalırsa oyun biter. */
     function leave(id) {
+      delete offline[id];
       if (ids.indexOf(id) < 0 || gone[id]) return null;
       gone[id] = true;
       var ev = [];
@@ -70,7 +80,7 @@
       if (engine.state.phase === 'play' && ids[engine.state.turn] === id) ev = engine.skipTurn();
       return { state: snapshot(skipGone(ev)) };
     }
-    return { engine: engine, ids: ids, flip: flip, resolve: resolve, leave: leave, snapshot: snapshot, get seq() { return seq; } };
+    return { engine: engine, ids: ids, flip: flip, resolve: resolve, leave: leave, setDisconnected: setDisconnected, snapshot: snapshot, get seq() { return seq; } };
   }
 
   /** Bitişte sıralama: eşleşen set sayısı, eşitlikte puan. */

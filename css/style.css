@@ -341,3 +341,8 @@ html.rm .card .front { transform: none; opacity: 0; transition: opacity .18s; }
 html.rm .card.up .front, html.rm .card.matched .front, html.rm .board.peeking .card .front { opacity: 1; }
 html.rm .card.up .back, html.rm .card.matched .back, html.rm .board.peeking .card .back { opacity: 0; }
 html.rm .backdrop::before, html.rm .backdrop::after { animation: none; }
+
+.pl.off { opacity: .65; }
+.pl-tag { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: rgba(248, 113, 113, .16); color: #fca5a5; }
+.btn-report { border: 0; padding: 3px 8px; border-radius: 999px; background: rgba(248, 113, 113, .16); color: #fca5a5; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
+.btn-report:hover { background: rgba(248, 113, 113, .28); }

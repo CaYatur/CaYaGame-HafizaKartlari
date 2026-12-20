@@ -78,3 +78,32 @@ test('olaylar ağ için sadeleşir: eşleşen normal setin sembolü gönderilmez
   assert.deepEqual(ev[0], { t: 'match', ids: [1, 2], combo: 1, joker: false, player: 0, gain: 100, set: 'n' });
   assert.equal(ev[1].set, '@eye');
 });
+
+test('geçici kopma ve yeniden bağlanma anlık görüntüye yansır', () => {
+  const h = setup(3);
+  const off = h.setDisconnected('u1', true);
+  assert.ok(off && off.state);
+  assert.equal(off.state.players[1].offline, true);
+  assert.equal(off.state.players[1].gone, false);
+  assert.equal(h.setDisconnected('u1', true), null, 'aynı durumda tekrar yayım yok');
+  const back = h.setDisconnected('u1', false);
+  assert.ok(back && back.state);
+  assert.equal(back.state.players[1].offline, false);
+});
+
+test('SDK 1.0.3 kopyası mevcut ve rooms.report destekliyor', async () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const vm = require('node:vm');
+  const code = fs.readFileSync(path.join(__dirname, '..', 'vendor', 'cayagame.js'), 'utf8');
+  const sandbox = {
+    module: { exports: {} }, console, setTimeout, clearTimeout, setInterval, clearInterval, Promise, Intl, URLSearchParams,
+    BroadcastChannel, fetch: async () => ({ ok: false }), navigator: { languages: ['tr'], language: 'tr' }, Date, Math, JSON, Object, Array, String, Number, Error,
+  };
+  vm.runInNewContext(code, sandbox, { filename: 'cayagame.js' });
+  const sdk = sandbox.module.exports;
+  assert.equal(sdk.version, '1.0.3');
+  await sdk.init({ languages: { default: 'tr', supported: ['tr'] }, manifest: false });
+  const res = await sdk.rooms.report('p2');
+  assert.equal(res.ok, true);
+});
