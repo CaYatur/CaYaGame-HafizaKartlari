@@ -240,10 +240,8 @@
     };
     $('#ogo').onclick = function () {
       A.play('click');
-      // Sitede sitenin lobisi açılır, odaya girilince "room" olayı gelir. Tek başına kipte (yerel geliştirme) SDK'nın
-      // sekmeler arası deneme odasına doğrudan girilir.
-      var p = G.env === 'hub' ? G.rooms.openLobby() : G.rooms.quickJoin();
-      p.then(function () { if (G.rooms.inRoom) onlineLobby(); }).catch(function () { toastGlobal('', t('multi.offline')); });
+      // Sitede sitenin lobisi açılır; tek başına kipte SDK sekmeler arası deneme odasına girer. İkisinde de "room" olayı gelir.
+      G.rooms.openLobby().then(function () { if (G.rooms.inRoom) onlineLobby(); }).catch(function () { toastGlobal('', t('multi.offline')); });
     };
   }
 
