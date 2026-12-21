@@ -22,7 +22,7 @@ function tab(name, opts = {}) {
     requestAnimationFrame: (f) => setTimeout(() => f(performance.now()), 16), cancelAnimationFrame: (id) => clearTimeout(id),
     performance, devicePixelRatio: 1, navigator: { languages: [opts.lang || 'tr-TR'], language: opts.lang || 'tr-TR' },
     location: { search: opts.search || '', href: 'http://localhost/' },
-    localStorage: opts.localStorage || memStorage(), sessionStorage: memStorage(),
+    localStorage: opts.localStorage || memStorage(), sessionStorage: opts.sessionStorage || memStorage(),
     matchMedia: () => ({ matches: false, addEventListener() {} }),
     BroadcastChannel, structuredClone,
     confirm: () => true,
@@ -39,7 +39,7 @@ function tab(name, opts = {}) {
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => document.querySelectorAll(s);
   const click = (s) => { const el = typeof s === 'string' ? $(s) : s; if (!el) throw new Error(`${name}: bulunamadı ${s}`); el.click(); };
-  return { win, document, $, $$, click, name };
+  return { win, document, $, $$, click, name, ss: win.sessionStorage, ls: win.localStorage };
 }
 function assert(c, msg) { if (!c) { throw new Error('BAŞARISIZ: ' + msg); } console.log('  ✓ ' + msg); }
 
@@ -180,10 +180,50 @@ async function playBoard(T, { maxSteps = 400, wait = 30 } = {}) {
   assert(hostTab.$('#o-start'), 'kurucu lobiye döndü');
   assert(guest.$('.lobby-players'), 'misafir lobiye döndü');
 
-  console.log('8) çevrimiçi: misafir oyun ortasında ayrılır');
+  console.log('8) çevrimiçi: misafir sayfayı yenileyip geri gelir, aynı oyuncu olarak oynar');
   hostTab.click('#o-start'); await sleep(500);
   assert(guest.$$('.card').length >= 16, 'yeni oyun başladı');
-  guest.win.CaYaGame.rooms.leave(); await sleep(7500);
+  // kurucu bilerek kaçırır: sıra misafire geçer
+  const hcards = hostTab.$$('.card');
+  hcards[0].click(); await sleep(150);
+  const f0 = hcards[0].querySelector('.front').innerHTML;
+  const other = hcards.find((c) => c !== hcards[0] && memo[c.dataset.id] && memo[c.dataset.id] !== f0) || hcards[1];
+  other.click(); await sleep(150);
+  if (hostTab.$$('.card.matched').length) { console.log('    (şans eseri eşleşti, sıra kurucuda kaldı)'); }
+  await sleep(1300);
+  const gName = guest.win.CaYaGame.player.name;
+  const gId = guest.win.CaYaGame.rooms.me;
+  guest.win.CaYaGame.rooms.leave(); // sekme kapandı / sayfa değişti
+  await sleep(400);
+  assert(/bağlantı|koptu|disconnected/i.test(hostTab.$('#h-players').textContent) || hostTab.$$('.pl').length === 2, 'kurucu oyunu sürdürüyor');
+  const back = tab('B2', { sessionStorage: guest.ss, localStorage: guest.ls });
+  await sleep(300);
+  assert(back.win.CaYaGame.rooms.me === gId || back.win.CaYaGame.player.id === gId, 'geri gelen aynı oyuncu kimliğinde');
+  back.click('#m-multi'); back.click('#ogo'); await sleep(2600);
+  assert(back.$$('.card').length >= 16, 'geri gelen oyuncu süren oyunu görüyor');
+  assert(!/ayrıldı/.test(back.$('#h-players').textContent), 'ayrıldı sayılmadı');
+  // sıra kimdeyse oynasın; misafirin sırası gelince geri gelen sekme oynayabilmeli
+  let played = false;
+  for (let k = 0; k < 40 && !played; k++) {
+    const on = back.$('.pl.on');
+    if (on && /\(Sen\)/.test(on.textContent)) {
+      const before = hostTab.$$('.card.up').length + hostTab.$$('.card.matched').length;
+      const c = back.$$('.card').find((x) => !x.classList.contains('matched') && !x.classList.contains('up'));
+      c.click(); await sleep(400);
+      const after = hostTab.$$('.card.up').length + hostTab.$$('.card.matched').length;
+      played = after > before;
+      break;
+    }
+    const hon = hostTab.$('.pl.on');
+    if (hon && /\(Sen\)/.test(hon.textContent)) { const a1 = hostTab.$$('.card').filter((x) => !x.classList.contains('matched') && !x.classList.contains('up')); a1[0].click(); await sleep(120); a1[1].click(); await sleep(1300); }
+    else await sleep(300);
+  }
+  assert(played, 'geri gelen oyuncu sırası gelince kart çevirebildi (kurucu kabul etti)');
+  const guest2 = back;
+
+  console.log('9) çevrimiçi: misafir oyun ortasında ayrılır ve dönmez');
+  await sleep(1500);
+  guest2.win.CaYaGame.rooms.leave(); await sleep(31500);
   assert(hostTab.$('#modal .result'), 'kurucuda oyun bitti (tek kişi kaldı)');
   assert(/ayrıldı/.test(hostTab.$('#modal').textContent), 'ayrılan oyuncu işaretli');
 

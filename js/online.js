@@ -69,6 +69,19 @@
       if (next) offline[id] = true; else delete offline[id];
       return { state: snapshot([]) };
     }
+    /** Bağlantısı kopan oyuncunun sırası gelmişse sırayı geçirir; koltuğu ve puanı kalır. */
+    function skipIfTurn(id) {
+      if (ended || engine.state.phase !== 'play' || ids[engine.state.turn] !== id) return null;
+      var ev = engine.skipTurn();
+      return { state: snapshot(skipGone(ev)) };
+    }
+    /** Ayrıldı sayılan oyuncu geri geldi: oyun sürüyorsa koltuğuna döner. */
+    function rejoin(id) {
+      if (ids.indexOf(id) < 0 || ended || engine.state.phase !== 'play') return null;
+      var changed = Boolean(gone[id] || offline[id]);
+      delete gone[id]; delete offline[id];
+      return { state: snapshot([]), changed: changed };
+    }
     /** Oyuncu odadan çıktı. Tek oyuncu kalırsa oyun biter. */
     function leave(id) {
       delete offline[id];
@@ -80,7 +93,7 @@
       if (engine.state.phase === 'play' && ids[engine.state.turn] === id) ev = engine.skipTurn();
       return { state: snapshot(skipGone(ev)) };
     }
-    return { engine: engine, ids: ids, flip: flip, resolve: resolve, leave: leave, setDisconnected: setDisconnected, snapshot: snapshot, get seq() { return seq; } };
+    return { engine: engine, ids: ids, flip: flip, resolve: resolve, leave: leave, setDisconnected: setDisconnected, skipIfTurn: skipIfTurn, rejoin: rejoin, snapshot: snapshot, get seq() { return seq; } };
   }
 
   /** Bitişte sıralama: eşleşen set sayısı, eşitlikte puan. */

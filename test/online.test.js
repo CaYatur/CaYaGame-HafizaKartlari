@@ -107,3 +107,21 @@ test('SDK 1.0.3 kopyası mevcut ve rooms.report destekliyor', async () => {
   const res = await sdk.rooms.report('p2');
   assert.equal(res.ok, true);
 });
+
+test('kopan oyuncunun yalnız sırası geçer, koltuğu kalır; ayrılan oyuncu geri gelince oyuna döner', () => {
+  const h = setup(3);
+  assert.equal(h.skipIfTurn('u1'), null, 'sırası olmayan için değişiklik yok');
+  const r = h.skipIfTurn('u0');
+  assert.equal(r.state.v.turn, 1);
+  assert.equal(r.state.players[0].gone, false);
+  h.leave('u2');
+  const back = h.rejoin('u2');
+  assert.equal(back.changed, true);
+  assert.equal(back.state.players[2].gone, false);
+  // geri gelen oyuncu sırası gelince oynayabilir
+  const s = h.engine.state;
+  while (h.ids[s.turn] !== 'u2') h.skipIfTurn(h.ids[s.turn]);
+  const a = s.cards.find((c) => c.st === 'down' && c.kind === 'normal');
+  assert.ok(h.flip('u2', a.id).state);
+  assert.equal(h.rejoin('yabanci'), null);
+});

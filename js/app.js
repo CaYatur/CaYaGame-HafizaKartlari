@@ -528,7 +528,7 @@
 
   // ------------------------------------------------------------------ çevrimiçi oda
   var host = null; var hostT = 0; var lobbyCfg = null;
-  var disconnected = {}; var disconnectTimers = {}; var DISCONNECT_GRACE_MS = 20000;
+  var disconnected = {}; var disconnectTimers = {}; var DISCONNECT_GRACE_MS = 12000;
   function reportPlayer(pid) {
     if (!pid || pid === G.rooms.me || !G.rooms.report) return;
     G.rooms.report(pid).catch(function (err) { if (err && err.code !== 'CANCELLED') toastGlobal('', t('multi.reportFailed')); });
@@ -543,7 +543,8 @@
       if (!host || !G.rooms.isHost) return;
       var cur = G.rooms.players.filter(function (x) { return x.id === pid; })[0];
       if (cur && cur.connected !== false) return;
-      publish((host.leave(pid) || {}).state);
+      // Koltuk silinmez (site geri dönüş süresi tanır, ayrılınca "leave" gelir); yalnız sırası geçer ki oyun beklemesin.
+      publish((host.skipIfTurn(pid) || {}).state);
     }, DISCONNECT_GRACE_MS);
   }
   function roomPlayers() { return G.rooms.players.slice().sort(function (a, b) { return (a.joinedAt || 0) - (b.joinedAt || 0); }); }
@@ -561,6 +562,8 @@
     screenEl.className = 'screen';
     var st = G.rooms.state.hk;
     if (st && st.t === 'game' && st.phase === 'play') { joinRunning(st); return; }
+    // Odaya yeni (ya da geri) giren oyuncu durumu kaçırmış olabilir: kurucudan güncel durumu iste.
+    if (!G.rooms.isHost && !st) G.rooms.send({ t: 'sync' }, { to: 'host' }).catch(function () {});
     var isHost = G.rooms.isHost; var oc = settings.online; if (!themeAvailable(oc.theme)) oc.theme = 'space';
     var shown = isHost ? oc : (st && st.t === 'lobby' ? st.cfg : null);
     var ps = roomPlayers();
@@ -611,9 +614,13 @@
     });
   }
   G.on('message', function (m) {
-    if (!host || !G.rooms.isHost || !m.data) return;
-    if (m.data.t === 'flip') hostFlip(m.from, m.data.id);
-    else if (m.data.t === 'sync') publish(host.snapshot([]));
+    if (!G.rooms.isHost || !m.data) return;
+    if (m.data.t === 'flip' && host) hostFlip(m.from, m.data.id);
+    if (m.data.t === 'sync') {
+      // Geri gelen ya da yeni giren oyuncu güncel durumu ister; oyundaysa koltuğuna döner.
+      if (host) { var rj = host.rejoin(m.from); publish((rj && rj.state) || host.snapshot([])); }
+      else if (current.name === 'lobby') onlineLobby();
+    }
   });
   function resyncOnline() {
     if (!G.rooms.inRoom) return;
@@ -642,7 +649,8 @@
     if (wasOff && p.id !== G.rooms.me) toastGlobal('', t('multi.reconnected', { name: p.name || t('guest') }));
     if (current.name === 'lobby') { onlineLobby(); return; }
     if (host && G.rooms.isHost && p && p.id) {
-      var res = host.setDisconnected(p.id, false);
+      // Geri gelen oyuncu (sayfayı yenileyen ya da başka sayfadan dönen) aynı kimlikle koltuğuna döner.
+      var res = host.rejoin(p.id) || host.setDisconnected(p.id, false);
       publish((res && res.state) || host.snapshot([]));
     }
   });
@@ -668,7 +676,16 @@
   G.on('player-leave', function (p) {
     if (p && p.id) { delete disconnected[p.id]; if (disconnectTimers[p.id]) { clearTimeout(disconnectTimers[p.id]); delete disconnectTimers[p.id]; } }
     if (current.name === 'lobby') { onlineLobby(); return; }
-    if (host && G.rooms.isHost) publish((host.leave(p.id) || {}).state);
+    if (!host || !G.rooms.isHost) return;
+    if (G.env === 'hub') { publish((host.leave(p.id) || {}).state); return; }
+    // Tek başına kipte sekme yenilenince SDK hemen "ayrıldı" der: sitedeki gibi önce kopma sayılır, süre dolunca ayrılır.
+    publish((host.setDisconnected(p.id, true) || {}).state);
+    setTimeout(function () {
+      if (!host || !G.rooms.isHost) return;
+      if (G.rooms.players.some(function (x) { return x.id === p.id; })) return;
+      publish((host.leave(p.id) || {}).state);
+    }, 30000);
+    armDisconnectTimer(p.id);
   });
   G.on('host', function (hostId) {
     var hp = G.rooms.players.filter(function (x) { return x.id === hostId; })[0];
