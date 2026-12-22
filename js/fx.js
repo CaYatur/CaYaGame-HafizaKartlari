@@ -32,7 +32,7 @@
       if (!enabled) return;
       for (var i = 0; i < (n || 18); i++) {
         var a = Math.random() * Math.PI * 2; var v = (power || 4) * (0.4 + Math.random());
-        add({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, s: 2 + Math.random() * 3, c: colors[i % colors.length], life: 600 + Math.random() * 500, g: 0.06, shape: i % 3 ? 'dot' : 'star', vr: 0.2 });
+        add({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, s: 2 + Math.random() * 3, c: colors[i % colors.length], life: 600 + Math.random() * 500, g: 0.06, shape: 'rect', vr: 0.2 });
       }
       kick();
     }
@@ -49,7 +49,7 @@
     }
     function confetti(w) {
       if (!enabled) return;
-      var cols = ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7', '#f472b6', '#fde047'];
+      var cols = ['#e5484d', '#ffc42e', '#2fa36b', '#3b7df0', '#f6ecd8'];
       for (var i = 0; i < 140; i++) add({ x: Math.random() * w, y: -20 - Math.random() * 160, vx: (Math.random() - 0.5) * 2.2, vy: 1.5 + Math.random() * 3, s: 3 + Math.random() * 3, c: cols[i % cols.length], life: 2600 + Math.random() * 1400, g: 0.035, drag: 0.995, shape: 'rect', vr: (Math.random() - 0.5) * 0.3, shrink: false });
       kick();
     }

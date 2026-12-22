@@ -1,6 +1,6 @@
 # Hafıza Kartları · Memory Cards
 
-![Hafıza Kartları](assets/cover.png)
+![Hafıza Kartları](assets/cover.webp)
 
 [Türkçe](#türkçe) · [English](#english) · Oyuncu tanıtımı: [ABOUT.tr.md](ABOUT.tr.md) · [ABOUT.en.md](ABOUT.en.md)
 
@@ -15,7 +15,7 @@
 - **Günlük bulmaca:** tarih tohumlu tahta, herkes için aynı; günde bir kez sayılır, seri tutulur.
 - **Serbest oyun:** 3×4'ten 6×6'ya ızgara, çift ya da üçlü, tema, süre, karışma, kayma, dönme ve özel kartlar seçilir.
 - **Birlikte oyna:** aynı cihazda 2-4 kişi ya da çevrimiçi oda (sitenin lobisi: oda kur, koda katıl, davet bağlantısı, sohbet).
-- **Görünüm:** 90 elle çizilmiş SVG ikon (5 tema), 5 kart arkası (yıldızlarla açılır), 3B kart çevirme, parçacık efektleri, WebAudio ile üretilen sesler (ses dosyası yok).
+- **Görünüm:** 90 elle çizilmiş SVG ikon (5 tema), 5 kart arkası (yıldızlarla açılır), kendi kendine oynayan menü sahnesi, 3B kart çevirme, WebAudio ile üretilen sesler (ses dosyası yok).
 - **Erişilebilirlik:** klavyeyle oynanır (oklar, Enter/boşluk, Esc), her kartın ekran okuyucu etiketi var, `prefers-reduced-motion` ve ayarlarda "azaltılmış hareket", Şekiller temasında renk + desen + biçim birlikte ayırt edilir.
 
 ### Yerelde çalıştırma
@@ -40,7 +40,8 @@ Odayı kuran oyuncunun tarayıcısı desteyi tutar (`js/online.js`). Diğer oyun
 | Yol | Ne |
 | --- | --- |
 | `cayagame.json` | game.cayadev.com tanım dosyası |
-| `index.html`, `css/style.css` | sayfa ve görünüm |
+| `index.html`, `css/base.css`, `css/style.css` | sayfa, ortak arayüz dili, oyunun görünümü |
+| `js/iso.js`, `js/scene.js` | menünün canlı sahnesi |
 | `js/engine.js` | oyun motoru: deste, eşleşme, mekanikler, puan, yıldız (ekrandan bağımsız) |
 | `js/levels.js` | kampanya bölümleri, günlük bulmaca, serbest oyun ayarları |
 | `js/icons.js` | tema ikonları, özel kartlar, kart arkaları (SVG) |
@@ -49,7 +50,6 @@ Odayı kuran oyuncunun tarayıcısı desteyi tutar (`js/online.js`). Diğer oyun
 | `js/app.js` | ekranlar ve SDK bağlantısı |
 | `js/sdk-lite.js` | SDK yüklenemezse küçük yedek |
 | `locales/tr.json`, `locales/en.json` | metinler |
-| `tools/make_images.py`, `tools/svgcairo.py` | simge, kapak ve profil resmini oyunun kendi ikonlarıyla çizer |
 
 ### Test
 
@@ -60,8 +60,6 @@ npm test
 Motor, seviyeler (36 kampanya seviyesinin hepsi kurulur ve çözülür), 2 yıllık günlük bulmaca takvimi, serbest oyun seçenekleri, çevrimiçi kurucu mantığı, dil dosyaları, ikonların SVG geçerliliği ve `cayagame.json` denetlenir. `cayagame.json`'u sitenin kendi denetleyicisiyle doğrulamak için GameCaYaDev-System deposu bu deponun yanında olmalı ya da yolu verilmeli: `CAYAGAME_SYSTEM=/yol/GameCaYaDev-System npm test`.
 
 Tarayıcısız duman testi: `npm run test:smoke`. Oyunu küçük bir sahte DOM'da sitenin gerçek SDK'sıyla (tek başına kip) açar, ekranları gezer, bir kampanya seviyesini, günlük bulmacayı, serbest oyunu ve aynı cihazda 3 kişilik oyunu oynar, sonra iki "sekme" arasında çevrimiçi bir oyunu baştan sona oynatır. Görünüm (CSS, animasyon) bu testte denenmez.
-
-Görseller: `python3 tools/make_images.py` (Node.js, Pillow ve sistemde libcairo gerekir).
 
 ### Siteye eklemek
 
@@ -82,7 +80,7 @@ A memory game for [game.cayadev.com](https://game.cayadev.com). Plain HTML, CSS 
 - **Daily puzzle:** a date-seeded board that is the same for everyone; it counts once a day and keeps a streak.
 - **Free play:** grids from 3×4 to 6×6, pairs or triples, theme, timer, shuffling, sliding, turning and special cards.
 - **Play together:** 2-4 players on one device or in an online room (the site's lobby: create a room, join by code, invite link, chat).
-- **Look and feel:** 90 hand-drawn SVG icons (5 themes), 5 card backs unlocked with stars, 3D card flips, particle effects and sounds generated with WebAudio (no audio files).
+- **Look and feel:** 90 hand-drawn SVG icons (5 themes), 5 card backs unlocked with stars, a menu scene that plays itself, 3D card flips and sounds generated with WebAudio (no audio files).
 - **Accessibility:** playable with the keyboard (arrows, Enter/Space, Esc), every card has a screen reader label, `prefers-reduced-motion` and a "reduced motion" setting, and the Shapes theme tells cards apart by colour, pattern and shape together.
 
 ### Running locally
@@ -107,7 +105,8 @@ The browser of the player who created the room holds the deck (`js/online.js`). 
 | Path | What |
 | --- | --- |
 | `cayagame.json` | game.cayadev.com manifest |
-| `index.html`, `css/style.css` | page and styles |
+| `index.html`, `css/base.css`, `css/style.css` | page, shared interface language, game styles |
+| `js/iso.js`, `js/scene.js` | the living menu scene |
 | `js/engine.js` | game engine: deck, matching, mechanics, score, stars (UI independent) |
 | `js/levels.js` | campaign chapters, daily puzzle, free play settings |
 | `js/icons.js` | theme icons, special cards, card backs (SVG) |
@@ -116,7 +115,6 @@ The browser of the player who created the room holds the deck (`js/online.js`). 
 | `js/app.js` | screens and SDK wiring |
 | `js/sdk-lite.js` | small fallback when the SDK can't load |
 | `locales/tr.json`, `locales/en.json` | texts |
-| `tools/make_images.py`, `tools/svgcairo.py` | draw the icon, cover and avatar from the game's own icons |
 
 ### Tests
 
@@ -127,8 +125,6 @@ npm test
 Covers the engine, levels (all 36 campaign levels are built and solved), two years of daily puzzles, free play options, the online host logic, language files, SVG validity of the icons and `cayagame.json`. To check `cayagame.json` with the site's own validator, keep the GameCaYaDev-System repository next to this one or pass its path: `CAYAGAME_SYSTEM=/path/GameCaYaDev-System npm test`.
 
 Browserless smoke test: `npm run test:smoke`. It opens the game in a tiny fake DOM with the site's real SDK (standalone mode), walks through the screens, plays a campaign level, the daily puzzle, free play and a 3-player same-device game, then plays a full online game between two "tabs". Visuals (CSS, animation) are not checked by this test.
-
-Images: `python3 tools/make_images.py` (needs Node.js, Pillow and libcairo on the system).
 
 ### Adding it to the site
 

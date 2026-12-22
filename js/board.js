@@ -48,13 +48,13 @@
       var W = stage.clientWidth; var H = stage.clientHeight;
       if (!W || !H) return;
       var rows = view.rows; var cols = view.cols; var gf = 0.09;
-      var w = Math.min(W / (cols + (cols - 1) * gf), H / (rows / ASPECT + (rows - 1) * gf), 150);
+      var w = Math.min(W / (cols + (cols - 1) * gf), H / (rows / ASPECT + (rows - 1) * gf), 180);
       w = Math.floor(w);
       var h = Math.floor(w / ASPECT); var gap = Math.max(4, Math.round(w * gf));
       geo = { w: w, h: h, gap: gap };
       el.style.width = (cols * w + (cols - 1) * gap) + 'px';
       el.style.height = (rows * h + (rows - 1) * gap) + 'px';
-      el.style.setProperty('--cr', Math.round(w * 0.12) + 'px');
+      el.style.setProperty('--cr', Math.round(w * 0.1) + 'px');
       view.cards.forEach(function (c) {
         var r = recs[c.id]; if (!r) return;
         var col = c.pos % cols; var row = Math.floor(c.pos / cols);

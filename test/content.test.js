@@ -57,7 +57,15 @@ test('index.html\'in yüklediği her dosya depoda var', () => {
   assert.ok(refs.length > 8);
   refs.forEach((r) => assert.ok(fs.existsSync(path.join(ROOT, r)), r));
   assert.ok(html.includes('js/sdk-lite.js'));
-  ['assets/icon.png', 'assets/cover.png', 'assets/avatar.png', 'README.tr.md', 'README.en.md', 'LICENSE'].forEach((f) => assert.ok(fs.existsSync(path.join(ROOT, f)), f));
+  ['assets/icon.png', 'assets/cover.webp', 'js/scene.js', 'js/iso.js', 'assets/avatar.png', 'README.tr.md', 'README.en.md', 'LICENSE'].forEach((f) => assert.ok(fs.existsSync(path.join(ROOT, f)), f));
+});
+
+test('kapak ve ekran görüntüleri doğru boyutta', () => {
+  const m = JSON.parse(read('cayagame.json'));
+  const webp = (f) => { const b = fs.readFileSync(path.join(ROOT, f)); assert.equal(b.toString('ascii', 8, 16), 'WEBPVP8X'); return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1]; };
+  assert.deepEqual(webp(m.media.cover), [1200, 630]);
+  assert.ok(m.media.screenshots.length >= 3);
+  m.media.screenshots.forEach((f) => assert.deepEqual(webp(f), [1600, 900], f));
 });
 
 /** Basit XML denetimi: etiketler dengeli, bir etikette aynı öznitelik iki kez yok. */

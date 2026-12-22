@@ -3,7 +3,7 @@
   'use strict';
   var HK = g.HK = g.HK || {};
   var K = '#1b2333';
-  var OL = ' stroke="' + K + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"';
+  var OL = ''; // düz renk: çerçeve çizgisi yok
   function n(v) { return Math.round(v * 100) / 100; }
   function C(x, y, r, f) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"' + OL + '/>'; }
   function c(x, y, r, f, o) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"' + (o ? ' opacity="' + o + '"' : '') + '/>'; }
@@ -13,8 +13,8 @@
   function b(x, y, w, h, r, f, o) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '" fill="' + f + '"' + (o ? ' opacity="' + o + '"' : '') + '/>'; }
   function P(d, f) { return '<path d="' + d + '" fill="' + f + '"' + OL + '/>'; }
   function p(d, f, o) { return '<path d="' + d + '" fill="' + f + '"' + (o ? ' opacity="' + o + '"' : '') + '/>'; }
-  /** Yalnız çizgi: renkli çizginin altında koyu kenar. */
-  function S(d, col, w) { return '<path d="' + d + '" fill="none" stroke="' + K + '" stroke-width="' + (w + 2.4) + '" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  /** Yalnız çizgi. */
+  function S(d, col, w) { return s(d, col, w + 0.8); }
   function s(d, col, w, o) { return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"' + (o ? ' opacity="' + o + '"' : '') + '/>'; }
   function G(tr, inner) { return '<g transform="' + tr + '">' + inner + '</g>'; }
   function starPts(cx, cy, R1, R2, k, rot) {
@@ -30,8 +30,8 @@
     for (var i = 0; i < k; i++) { var a = (rot + i * 360 / k) * Math.PI / 180; d += (i ? 'L' : 'M') + n(cx + r * Math.cos(a)) + ' ' + n(cy + r * Math.sin(a)); }
     return d + 'Z';
   }
-  /** Parlaklık: sol üstte yumuşak beyaz leke. */
-  function shine(x, y, rx, ry) { return e(x, y, rx, ry, '#ffffff', 0.55); }
+  /** Düz dil: yüzeyde parlama yok. */
+  function shine() { return ''; }
 
   // ------------------------------------------------------------------ Uzay
   var space = {
@@ -178,7 +178,7 @@
     pear: P('M32 10C38 10 40 16 40 22C40 28 50 32 50 44C50 52 42 58 32 58C22 58 14 52 14 44C14 32 24 28 24 22C24 16 26 10 32 10Z', '#a3e635') + S('M32 10L33 4', '#78350f', 2.4) +
       P('M33 7C38 2 44 4 46 7C42 10 37 10 33 7Z', '#22c55e') + shine(22, 42, 3, 5) + p('M38 48C42 46 44 42 44 40C46 46 42 52 38 52Z', '#65a30d', 0.5),
     watermelon: P('M4 22L60 22C60 40 48 54 32 54C16 54 4 40 4 22Z', '#22c55e') + p('M8 22L56 22C56 37 46 49 32 49C18 49 8 37 8 22Z', '#f0fdf4') +
-      p('M11 22L53 22C53 35 44 46 32 46C20 46 11 35 11 22Z', '#f43f5e') + s('M4 22L60 22', K, 2.2) +
+      p('M11 22L53 22C53 35 44 46 32 46C20 46 11 35 11 22Z', '#f43f5e') +
       e(22, 30, 1.6, 2.6, K) + e(32, 34, 1.6, 2.6, K) + e(42, 30, 1.6, 2.6, K) + e(27, 40, 1.6, 2.6, K) + e(37, 40, 1.6, 2.6, K),
     strawberry: P('M32 18C42 14 54 20 52 32C50 44 40 56 32 58C24 56 14 44 12 32C10 20 22 14 32 18Z', '#e11d48') +
       P('M20 16L26 18L24 10L32 16L40 10L38 18L44 16L40 22L32 20L24 22Z', '#22c55e') +
@@ -237,18 +237,18 @@
       P(starPts(55, 6, 7, 3, 6, 0), '#facc15') + c(55, 6, 2.4, '#ffffff') + shine(20, 30, 4.5, 3),
     '@freeze': S('M32 6L32 58M9.5 19L54.5 45M54.5 19L9.5 45', '#38bdf8', 4) + S('M26 10L32 16L38 10M26 54L32 48L38 54M10 27L18 24L15 16M54 37L46 40L49 48M54 27L46 24L49 16M10 37L18 40L15 48', '#38bdf8', 3) +
       C(32, 32, 6, '#e0f2fe'),
-    '@time': B(14, 6, 36, 6, 3, '#92400e') + B(14, 52, 36, 6, 3, '#92400e') + P('M18 12L46 12C46 24 36 28 34 32C36 36 46 40 46 52L18 52C18 40 28 36 30 32C28 28 18 24 18 12Z', '#e0f2fe') +
+    '@time': B(14, 6, 36, 6, 3, '#e0a45c') + B(14, 52, 36, 6, 3, '#e0a45c') + P('M18 12L46 12C46 24 36 28 34 32C36 36 46 40 46 52L18 52C18 40 28 36 30 32C28 28 18 24 18 12Z', '#e0f2fe') +
       p('M22 15L42 15C41 22 34 25 32 28C30 25 23 22 22 15Z', '#fbbf24') + p('M22 50L42 50C42 44 36 40 32 39C28 40 22 44 22 50Z', '#fbbf24') + s('M32 30L32 40', '#fbbf24', 1.6),
     '@key': C(18, 32, 12, '#fbbf24') + c(18, 32, 5, '#fef3c7') + P('M28 28L58 28L58 36L54 36L54 42L49 42L49 36L45 36L45 40L40 40L40 36L28 36Z', '#fbbf24') + shine(14, 27, 3, 1.8),
   };
   var lock = '<g>' + S('M22 30L22 22C22 12 42 12 42 22L42 30', '#cbd5e1', 4.6) + B(14, 28, 36, 28, 6, '#fbbf24') + c(32, 40, 4, K) + b(30.4, 40, 3.2, 9, 1.6, K) + '</g>';
 
   var THEMES = {
-    space: { icons: space, face: ['#eef2ff', '#dbeafe'], ink: '#1e3a8a' },
-    nature: { icons: nature, face: ['#f0fdf4', '#dcfce7'], ink: '#166534' },
-    sea: { icons: sea, face: ['#ecfeff', '#cffafe'], ink: '#155e75' },
-    fruit: { icons: fruit, face: ['#fffbeb', '#fef3c7'], ink: '#92400e' },
-    shapes: { icons: shapes, face: ['#f8fafc', '#e2e8f0'], ink: '#334155' },
+    space: { icons: space, face: ['#23306b', '#23306b'], ink: '#1e3a8a' },
+    nature: { icons: nature, face: ['#d5e6b8', '#d5e6b8'], ink: '#166534' },
+    sea: { icons: sea, face: ['#bfe2ea', '#bfe2ea'], ink: '#155e75' },
+    fruit: { icons: fruit, face: ['#f8d3cf', '#f8d3cf'], ink: '#92400e' },
+    shapes: { icons: shapes, face: ['#f6ecd8', '#f6ecd8'], ink: '#334155' },
   };
   Object.keys(THEMES).forEach(function (k) { THEMES[k].ids = Object.keys(THEMES[k].icons); });
 
@@ -265,33 +265,16 @@
   function lockSvg() { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">' + lock + '</svg>'; }
 
   // ------------------------------------------------------------------ Kart arkaları (78×100)
-  function backWrap(defs, body, id) {
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 78 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>' + defs + '</defs>' + body + '</svg>';
-  }
-  function emblem(col) {
-    // iki üst üste kart: oyunun simgesi
-    return '<g transform="translate(39 50)"><rect x="-13" y="-16" width="20" height="27" rx="4" transform="rotate(-12)" fill="' + col + '" opacity=".55"/>' +
-      '<rect x="-7" y="-13" width="20" height="27" rx="4" transform="rotate(10)" fill="' + col + '"/>' +
-      '<path d="M3 -5L5 0L10 0.6L6.2 3.8L7.4 8.8L3 6.2L-1.4 8.8L-0.2 3.8L-4 0.6L1 0Z" transform="rotate(10)" fill="#ffffff"/></g>';
+  function backWrap(field, body) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 78 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="78" height="100" fill="#f6ecd8"/><rect x="5.5" y="5.5" width="67" height="89" rx="4" fill="' + field + '"/>' + body + '</svg>';
   }
   var BACKS = {
-    cayadev: backWrap('<linearGradient id="bk1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f2a40"/><stop offset="1" stop-color="#0a0d14"/></linearGradient>' +
-      '<pattern id="pk1" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="12" fill="#ffffff" opacity=".035"/></pattern>',
-      '<rect width="78" height="100" fill="url(#bk1)"/><rect width="78" height="100" fill="url(#pk1)"/><rect x="6" y="6" width="66" height="88" rx="7" fill="none" stroke="#dc2626" stroke-opacity=".7" stroke-width="1.4"/>' +
-      '<rect x="9.5" y="9.5" width="59" height="81" rx="5" fill="none" stroke="#ffffff" stroke-opacity=".1"/>' + emblem('#dc2626')),
-    stars: backWrap('<radialGradient id="bk2" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#312e81"/><stop offset="1" stop-color="#0b1023"/></radialGradient>',
-      '<rect width="78" height="100" fill="url(#bk2)"/>' + [[12, 14, 1.2], [60, 20, 1.6], [24, 78, 1], [66, 84, 1.4], [40, 12, .9], [8, 52, 1.1], [70, 50, .9], [50, 90, 1.1], [30, 30, .8], [52, 70, .8]].map(function (q) { return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + q[2] + '" fill="#e0e7ff"/>'; }).join('') +
-      '<path d="' + starPts(39, 50, 14, 5.5, 4, 0) + '" fill="#fde68a"/><circle cx="39" cy="50" r="22" fill="none" stroke="#a5b4fc" stroke-opacity=".35" stroke-dasharray="2 4"/>'),
-    waves: backWrap('<linearGradient id="bk3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e7490"/><stop offset="1" stop-color="#082f49"/></linearGradient>',
-      '<rect width="78" height="100" fill="url(#bk3)"/>' + [10, 26, 42, 58, 74, 90].map(function (y, i) { return '<path d="M-4 ' + y + 'C6 ' + (y - 6) + ' 14 ' + (y + 6) + ' 24 ' + y + 'S42 ' + (y - 6) + ' 52 ' + y + 'S70 ' + (y + 6) + ' 82 ' + y + '" fill="none" stroke="#67e8f9" stroke-opacity="' + (0.18 + (i % 2) * 0.14) + '" stroke-width="2"/>'; }).join('') +
-      emblem('#22d3ee')),
-    circuit: backWrap('<linearGradient id="bk4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#052e16"/><stop offset="1" stop-color="#0a0d14"/></linearGradient>',
-      '<rect width="78" height="100" fill="url(#bk4)"/><path d="M0 20H20L28 28V42M78 30H58L50 38V48M0 76H16L24 68H32M78 70H62L56 76V100M39 0V22M39 78V100M10 0V10L16 16" fill="none" stroke="#34d399" stroke-opacity=".45" stroke-width="1.5"/>' +
-      [[28, 42], [50, 48], [32, 68], [16, 16], [56, 76]].map(function (q) { return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="2.4" fill="#34d399"/>'; }).join('') + emblem('#34d399')),
-    gold: backWrap('<linearGradient id="bk5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1917"/><stop offset="1" stop-color="#0c0a09"/></linearGradient>' +
-      '<pattern id="pk5" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M6.5 0L13 6.5L6.5 13L0 6.5Z" fill="none" stroke="#fbbf24" stroke-opacity=".28" stroke-width=".8"/></pattern>',
-      '<rect width="78" height="100" fill="url(#bk5)"/><rect width="78" height="100" fill="url(#pk5)"/><rect x="5" y="5" width="68" height="90" rx="7" fill="none" stroke="#fbbf24" stroke-width="1.6"/>' +
-      '<rect x="8.5" y="8.5" width="61" height="83" rx="5" fill="none" stroke="#fbbf24" stroke-opacity=".4"/>' + emblem('#fbbf24')),
+    // 14 derecelik kesim ve yıldız: oyunun simgesi
+    cayadev: backWrap('#d8322f', '<path d="M5.5 9.5A4 4 0 0 1 9.5 5.5H56L33.8 94.5H9.5A4 4 0 0 1 5.5 90.5Z" fill="#ad201f"/><path d="' + starPts(39, 51.5, 17, 7.4, 5) + '" fill="#f6ecd8"/>'),
+    stars: backWrap('#23306b', [[21, 24, 6], [56, 20, 4], [60, 72, 6], [18, 76, 4], [55, 44, 3], [22, 50, 3]].map(function (q) { return '<path d="' + starPts(q[0], q[1], q[2], q[2] * 0.36, 4, 0) + '" fill="#8fa2f0"/>'; }).join('') + '<path d="' + starPts(39, 50, 17, 5.6, 4, 0) + '" fill="#ffc42e"/>'),
+    waves: backWrap('#1486a0', [22, 40, 58, 76].map(function (y, i) { return '<path d="M5.5 ' + y + 'q8.4 -11 16.75 0t16.75 0t16.75 0t16.75 0V' + (i === 3 ? '90.5a4 4 0 0 1 -4 4H9.5a4 4 0 0 1 -4 -4' : y + 18) + 'H5.5Z" fill="' + ['#2fa3bb', '#1486a0', '#0d6a80', '#0a5163'][i] + '"/>'; }).join('')),
+    circuit: backWrap('#17704a', '<path d="M5.5 26H22L32 36V50M72.5 34H58L48 44V50M5.5 74H20L30 64V50M72.5 72H60L48 60V50M39 5.5V34M39 94.5V66" fill="none" stroke="#7fd1a4" stroke-width="2.6"/>' + [[22, 26], [58, 34], [20, 74], [60, 72]].map(function (q) { return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="4" fill="#7fd1a4"/>'; }).join('') + '<rect x="26" y="37" width="26" height="26" rx="3" fill="#f6ecd8"/><rect x="33" y="44" width="12" height="12" rx="1.5" fill="#17704a"/>'),
+    gold: backWrap('#e0a11b', [0, 1, 2, 3, 4].map(function (r) { return [0, 1, 2].map(function (k) { var x = 17 + k * 22; var y = 16 + r * 17; return '<path d="M' + x + ' ' + (y - 8) + 'L' + (x + 8) + ' ' + y + 'L' + x + ' ' + (y + 8) + 'L' + (x - 8) + ' ' + y + 'Z" fill="' + ((r + k) % 2 ? '#b97d0a' : '#f8d77c') + '"/>'; }).join(''); }).join('')),
   };
   /** Kart arkasının açılması için gereken yıldız. */
   var BACK_UNLOCK = { cayadev: 0, stars: 15, waves: 35, circuit: 60, gold: 90 };

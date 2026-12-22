@@ -1,6 +1,6 @@
 {
   "title": "Memory Cards",
-  "tagline": "Flip the cards, find their twins, stretch your memory.",
+  "tagline": "Flip the cards, find the pairs.",
   "you": "You",
   "guest": "Guest",
   "loading": "Loading…",
@@ -20,7 +20,7 @@
     "campaign": "Campaign",
     "campaignSub": "{n} / {max} stars",
     "daily": "Daily puzzle",
-    "dailySub": "Today's board is the same for everyone",
+    "dailySub": "Today's board is ready",
     "dailyDone": "Solved today: {score} points",
     "streak": "{n, plural, one {# day streak} other {# day streak}}",
     "free": "Free play",
@@ -161,7 +161,8 @@
     "disconnected": "Disconnected",
     "disconnectedToast": "{name} disconnected.",
     "reconnected": "{name} reconnected.",
-    "hostChanged": "New host: {name}"
+    "hostChanged": "New host: {name}",
+    "openRoom": "Create or join a room"
   },
   "achievements": {
     "title": "Achievements",

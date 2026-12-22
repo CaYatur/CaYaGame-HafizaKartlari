@@ -1,6 +1,6 @@
 {
   "title": "Hafıza Kartları",
-  "tagline": "Kartları çevir, eşlerini bul, hafızanı zorla.",
+  "tagline": "Kartları çevir, eşlerini bul.",
   "you": "Sen",
   "guest": "Misafir",
   "loading": "Yükleniyor…",
@@ -20,7 +20,7 @@
     "campaign": "Kampanya",
     "campaignSub": "{n} / {max} yıldız",
     "daily": "Günlük bulmaca",
-    "dailySub": "Bugünün tahtası herkes için aynı",
+    "dailySub": "Bugünün tahtası hazır",
     "dailyDone": "Bugün çözüldü: {score} puan",
     "streak": "{n, plural, one {# günlük seri} other {# günlük seri}}",
     "free": "Serbest oyun",
@@ -161,7 +161,8 @@
     "disconnected": "Bağlantı koptu",
     "disconnectedToast": "{name} bağlantısı koptu.",
     "reconnected": "{name} yeniden bağlandı.",
-    "hostChanged": "Yeni kurucu: {name}"
+    "hostChanged": "Yeni kurucu: {name}",
+    "openRoom": "Oda kur ya da katıl"
   },
   "achievements": {
     "title": "Başarımlar",
